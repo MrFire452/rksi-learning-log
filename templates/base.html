@@ -1,0 +1,43 @@
+{% load bootstrap4 static %}
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% if heading %}{{ heading }} · {% endif %}Учебный журнал</title>
+  {% bootstrap_css %}
+  <link rel="stylesheet" href="{% static 'site.css' %}">
+</head>
+<body>
+<nav class="navbar navbar-expand-lg navbar-light bg-white border-bottom">
+  <div class="container">
+    <a class="navbar-brand" href="/"><span class="mark"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></svg></span>Учебный журнал</a>
+    <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#menu"
+            aria-label="Меню" aria-controls="menu" aria-expanded="false"><span class="navbar-toggler-icon"></span></button>
+    <div id="menu" class="collapse navbar-collapse">
+      <div class="navbar-nav ml-auto align-items-lg-center">
+        {% if user.is_authenticated %}
+          <a class="nav-link" href="/topics/">Мои темы</a>
+          
+          {% if user.is_staff %}<a class="nav-link" href="/admin/">Админка</a>{% endif %}
+          <span class="person"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21a8 7 0 0 1 16 0M16 7a4 4 0 1 1-8 0 4 4 0 0 1 8 0"/></svg> {{ user.username }}</span>
+          <form action="{% url 'users:logout' %}" method="post">
+            {% csrf_token %}
+            <button type="submit" class="btn btn-link nav-link">Выйти</button>
+          </form>
+        {% else %}
+          <a class="nav-link" href="{% url 'users:login' %}">Войти</a>
+          <a class="btn btn-primary" href="{% url 'users:register' %}">Регистрация</a>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</nav>
+<main class="container my-4">
+  {% bootstrap_messages %}
+  {% block content %}{% endblock %}
+</main>
+<footer><div class="container bar">Учебный журнал <span>РКСИ · {% now "Y" %}</span></div></footer>
+{% bootstrap_javascript jquery='full' %}
+</body>
+</html>

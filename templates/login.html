@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+{% load bootstrap4 %}
+{% block content %}
+<section class="card narrow">
+  <h1 class="mb-4">Вход</h1>
+  <form method="post">
+    {% csrf_token %}
+    {% if next %}<input type="hidden" name="next" value="{{ next }}">{% endif %}
+    {% bootstrap_form form %}
+    <button class="btn btn-primary btn-block">Войти</button>
+  </form>
+  <a class="text-center mt-3" href="{% url 'users:register' %}">Создать аккаунт</a>
+</section>
+{% endblock %}

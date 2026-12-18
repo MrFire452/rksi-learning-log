@@ -1,0 +1,13 @@
+{% extends 'base.html' %}
+{% load bootstrap4 %}
+{% block content %}
+<section class="card narrow">
+  <h1>{{ heading }}</h1>
+  <p class="my-3">{{ object }}</p>
+  <form method="post" class="actions">
+    {% csrf_token %}
+    <button class="btn btn-danger">Удалить</button>
+    <a href="{{ back }}">Отмена</a>
+  </form>
+</section>
+{% endblock %}

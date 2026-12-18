@@ -1,0 +1,20 @@
+services:
+  - type: web
+    name: ganenko-learning-log
+    runtime: docker
+    plan: free
+    region: frankfurt
+    healthCheckPath: /healthz/
+    envVars:
+      - key: DJANGO_DEBUG
+        value: "False"
+      - key: DJANGO_USE_HTTPS
+        value: "True"
+      - key: DJANGO_SECRET_KEY
+        generateValue: true
+      - key: DATABASE_URL
+        sync: false
+      - key: DJANGO_SUPERUSER_USERNAME
+        sync: false
+      - key: DJANGO_SUPERUSER_PASSWORD
+        sync: false

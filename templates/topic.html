@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+{% load bootstrap4 %}
+{% block content %}
+<div class="reading">
+  <a href="/topics/">← Все темы</a>
+  <div class="bar my-4">
+    <h1>{{ topic.text }}</h1>
+    <a class="btn btn-primary" href="{% url 'learning_logs:new_entry' topic.pk %}">+ Новая запись</a>
+  </div>
+  {% for entry in entries %}
+    <article class="card mb-3">
+      <time class="meta">{{ entry.date_added|date:"j E Y, H:i" }}</time>
+      <p class="copy mt-2">{{ entry.text }}</p>
+      <div class="actions">
+        <a href="{% url 'learning_logs:edit_entry' entry.pk %}">Редактировать</a>
+        <a class="text-danger" href="{% url 'learning_logs:delete_entry' entry.pk %}">Удалить</a>
+      </div>
+    </article>
+  {% empty %}
+    <div class="card empty">Записей пока нет. Добавьте то, что узнали сегодня.</div>
+  {% endfor %}
+</div>
+{% endblock %}

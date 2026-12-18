@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+{% load bootstrap4 %}
+{% block content %}
+<section class="hero">
+  <div>
+    <h1>Дневник учёбы</h1>
+    <p>Собирайте заметки по темам и возвращайтесь к ним перед занятиями. Записи доступны только вам.</p>
+    <div class="actions">
+      <a class="btn btn-light" href="/users/register/">Создать журнал</a>
+      <a class="btn btn-outline-light" href="/users/login/">Войти</a>
+    </div>
+  </div>
+  <svg class="art" viewBox="0 0 240 190" aria-hidden="true">
+  <g fill="white" opacity=".14"><circle cx="120" cy="95" r="92"/><circle cx="24" cy="37" r="7"/><circle cx="214" cy="142" r="11"/></g>
+  <rect x="57" y="25" width="132" height="152" rx="14" fill="white" opacity=".34" transform="rotate(13 123 101)"/>
+  <g transform="rotate(-8 117 95)">
+    <rect x="48" y="15" width="136" height="154" rx="14" fill="white"/>
+    <path d="M70 42h64" stroke="var(--main)" stroke-width="9" stroke-linecap="round"/>
+    <path d="M93 74h65M93 104h51M93 134h64" stroke="var(--main)" opacity=".27" stroke-width="7" stroke-linecap="round"/>
+    <path d="M70 74h7M70 104h7M70 134h7" stroke="var(--main)" stroke-width="7" stroke-linecap="round"/>
+  </g>
+  <circle cx="179" cy="137" r="29" fill="var(--soft)"/>
+  <g transform="translate(163 121) scale(1.35)" fill="none" stroke="var(--deep)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></g>
+</svg>
+</section>
+<div class="grid">
+  <article class="card feature"><span class="symbol"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 7V5a1 1 0 0 1 1-1h6l2 3h10v13H2z"/></svg></span><h2>Темы</h2><p>Отдельная папка для каждого предмета или навыка.</p></article>
+  <article class="card feature"><span class="symbol"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l5-1L21 7l-4-4L5 15zM14 6l4 4M13 21h8"/></svg></span><h2>Записи</h2><p>Добавляйте примеры и дополняйте записи после занятий.</p></article>
+  <article class="card feature"><span class="symbol"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 10h14v11H5zM8 10V7a4 4 0 0 1 8 0v3M12 15v2"/></svg></span><h2>Личный доступ</h2><p>Ваши темы видны только после входа в аккаунт.</p></article>
+</div>
+{% endblock %}
